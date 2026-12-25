@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hull: #0e0b08;
+  --color-panel: #1b140e;
+  --color-panel-2: #261b12;
+  --color-line: #4a3a22;
+  --color-ink: #fff6e4;
+  --color-mute: #c2b39a;
+  --color-light: #f0c14b;
+  --color-gold: #ffe7a3;
+  --color-flame: #2f8cff;
+  --color-flame-deep: #1a4fd0;
+  --color-flame-tip: #d7f0ff;
+  --color-violet: #b56bff;
+  --color-violet-deep: #5b21b6;
+  --color-violet-tip: #f6e4ff;
+  --color-signal: #d7b4ff;
+  --color-wink: #f0d6ff;
+  --color-station: #140c18;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-hull);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-light);
+    outline-offset: 3px;
+  }
+}
+
+.sky {
+  background-color: var(--color-hull);
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-hull) 42%, transparent) 0%,
+      color-mix(in oklab, var(--color-hull) 58%, transparent) 34%,
+      color-mix(in oklab, var(--color-hull) 86%, transparent) 62%,
+      var(--color-hull) 100%
+    ),
+    radial-gradient(ellipse 90% 42% at 50% -8%, color-mix(in oklab, var(--color-gold) 22%, transparent), transparent 62%),
+    radial-gradient(ellipse 46% 36% at 0% 100%, color-mix(in oklab, var(--color-flame) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 36% at 100% 100%, color-mix(in oklab, var(--color-violet) 22%, transparent), transparent 70%),
+    url("/art/races.jpg");
+  background-size: auto, auto, auto, auto, 128% auto;
+  background-position: center, center, 0% 100%, 100% 100%, 46% 0%;
+  animation: people-drift 32s ease-in-out infinite;
+}
+
+.scanlines {
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    color-mix(in oklab, var(--color-hull) 22%, transparent) 3px 4px
+  );
+}
+
+.sword {
+  position: absolute;
+  z-index: 0;
+  top: -2%;
+  height: 108%;
+  width: auto;
+  max-width: 46%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  object-fit: contain;
+  animation: sword-gleam 4.8s ease-in-out infinite;
+}
+
+.sword-left {
+  left: 0;
+  transform: rotate(-14deg);
+  transform-origin: 50% 86%;
+}
+
+.sword-right {
+  right: 0;
+  transform: scaleX(-1) rotate(-14deg);
+  transform-origin: 50% 86%;
+}
+
+.flame-ring {
+  background: conic-gradient(
+    from 110deg,
+    var(--color-flame),
+    var(--color-flame-tip),
+    var(--color-gold),
+    #ffb15a,
+    #ff7aa2,
+    var(--color-violet),
+    #6d5bff,
+    var(--color-flame)
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: radar-spin 22s linear infinite;
+}
+
+.flame-rise {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: flame-rise 2.6s ease-in-out infinite;
+}
+
+.flame-rise-late {
+  animation-delay: -1.3s;
+}
+
+.flame-join {
+  transform-origin: center;
+  animation: flame-join 2.6s ease-in-out infinite;
+}
+
+@keyframes flame-rise {
+  0%,
+  100% {
+    transform: scaleY(1) translateY(0);
+  }
+  50% {
+    transform: scaleY(1.07) translateY(-1.5px);
+  }
+}
+
+@keyframes flame-join {
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+.lock-step {
+  animation: rise-in 0.45s ease both;
+}
+
+@keyframes radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes sword-gleam {
+  50% {
+    filter: brightness(1.35);
+  }
+}
+
+.mote {
+  position: absolute;
+  bottom: -4%;
+  border-radius: 999px;
+  opacity: 0.75;
+  animation: mote-rise linear infinite;
+}
+
+.mote-side {
+  animation-name: mote-side;
+}
+
+.aurora {
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(ellipse 42% 30% at 18% 78%, color-mix(in oklab, var(--color-flame) 42%, transparent), transparent 70%),
+    radial-gradient(ellipse 38% 26% at 82% 18%, color-mix(in oklab, var(--color-violet) 40%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 22% at 50% 46%, color-mix(in oklab, var(--color-gold) 24%, transparent), transparent 72%);
+  animation: aurora-drift 16s ease-in-out infinite alternate;
+}
+
+.ring-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 72%,
+    color-mix(in oklab, var(--color-gold) 85%, transparent) 86%,
+    transparent 94%
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 5px));
+  animation: radar-spin 8s linear infinite;
+}
+
+@keyframes mote-rise {
+  to {
+    transform: translateY(-105vh);
+    opacity: 0.15;
+  }
+}
+
+@keyframes mote-side {
+  to {
+    transform: translate3d(36px, -105vh, 0);
+    opacity: 0.12;
+  }
+}
+
+@keyframes aurora-drift {
+  to {
+    transform: translate3d(6%, -4%, 0) scale(1.08);
+  }
+}
+
+.glass-bar {
+  background: color-mix(in oklab, var(--color-hull) 74%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+@keyframes people-drift {
+  50% {
+    background-position: center, center, 0% 100%, 100% 100%, 58% 7%;
+  }
+}
+
+.kin-move {
+  animation: kin-sway 7.5s ease-in-out infinite;
+}
+
+@keyframes kin-sway {
+  50% {
+    object-position: 64% 30%;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dock {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-spin,
+  .flame-ring,
+  .flame-rise,
+  .flame-join,
+  .sword,
+  .deck-in,
+  .mote,
+  .aurora,
+  .ring-sweep,
+  .pulse-dot,
+  .lock-step,
+  .sky,
+  .kin-move {
+    animation: none;
+  }
+}
